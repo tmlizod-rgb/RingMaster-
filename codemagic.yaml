@@ -1,1 +1,11 @@
-
+workflows:
+  android-workflow:
+    name: Android Build
+    environment:
+      vars:
+        GRADLE_TASK: assembleRelease
+    scripts:
+      - name: Build Android App
+        script: ./gradlew $GRADLE_TASK
+    artifacts:
+      - build/app/outputs/**/*.apk
